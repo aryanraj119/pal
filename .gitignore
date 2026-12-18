@@ -6,3 +6,11 @@ coverage/
 *.log
 .env*
 !.env.example
+.backups/
+backend/.venv/
+backend/.pytest_cache/
+**/__pycache__/
+*.pyc
+backend/outputs/
+backend/data/uploads/
+backend/data/datasets_registry.json

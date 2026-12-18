@@ -1,0 +1,26 @@
+[project]
+name = "terrascan-mining-intelligence"
+version = "0.1.0"
+description = "Shared mining intelligence backend for TERRASCAN AI (/models)"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "python-multipart>=0.0.9",
+    "numpy>=2.0.0",
+    "pillow>=10.0.0",
+    "torch>=2.2.0",
+    "torchvision>=0.17.0",
+    "timm>=1.0.0",
+    "segmentation-models-pytorch>=0.3.3",
+    "rasterio>=1.4.0",
+    "shapely>=2.0.0",
+    "pyproj>=3.7.0",
+    "scikit-learn>=1.5.0",
+    "scikit-image>=0.24.0",
+    "joblib>=1.4.0",
+    "tifffile>=2024.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

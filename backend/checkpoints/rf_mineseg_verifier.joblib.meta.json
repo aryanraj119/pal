@@ -1,0 +1,30 @@
+{
+  "name": "RF Mining Verifier (MineSeg Sentinel-2 Patch (Chile))",
+  "model_id": "rf_verification",
+  "in_channels": 4,
+  "num_classes": 2,
+  "trained_on": "mineseg_s2_patch",
+  "feature_names": [
+    "Red",
+    "Green",
+    "Blue",
+    "Brightness",
+    "ExG (Excess Green)",
+    "VARI",
+    "NGRDI",
+    "Red/Green Ratio",
+    "Red/Blue Ratio",
+    "Local Mean 5x5",
+    "Local Std 5x5",
+    "Edge Magnitude"
+  ],
+  "metrics": {
+    "split": "60/40 spatial holdout",
+    "val_iou": 0.449,
+    "val_f1": 0.6197,
+    "val_precision": 0.6777,
+    "val_recall": 0.5709,
+    "val_accuracy": 0.6576
+  },
+  "description": "RandomForestClassifier (40 trees) trained on MineSeg Sentinel-2 Patch (Chile)."
+}

@@ -551,7 +551,7 @@ p{margin-bottom: 0px}
 .hero-background .background_video > video[data-cominvi-hero-video-ready="false"]{z-index: 1;opacity: 0;visibility: hidden}
 .hero-background{z-index: 0;display: flex;position: absolute;inset: 0px;justify-content: center;align-items: center;overflow: hidden}
 .hero-background .background-inner{display: flex;justify-content: center;align-items: center;width: 100%;height: 100%;flex: 0 0 auto;will-change: transform;backface-visibility: hidden;transform-style: preserve-3d}
-[data-barba-namespace="Join the Team"] .hero-background .background-inner::after,.section_next .next_background::after{content: "";position: absolute;inset: 0px;z-index: 3;background-color: rgba(0, 0, 0, 0.15);opacity: var(--next-overlay-opacity, 1);pointer-events: none}
+[data-barba-namespace="Roadmap"] .hero-background .background-inner::after,.section_next .next_background::after{content: "";position: absolute;inset: 0px;z-index: 3;background-color: rgba(0, 0, 0, 0.15);opacity: var(--next-overlay-opacity, 1);pointer-events: none}
 .hero-background .background_video,.hero-background .background_video video{backface-visibility: visible;will-change: auto}
 .hero-background [data-cominvi-hero-intro-video="true"]{position: absolute;inset: 0px;display: block;width: 100%;height: 100%;margin: 0px;object-fit: cover;object-position: 50% 50%;pointer-events: none;z-index: 3;backface-visibility: visible}
 .hero-background [data-loader-sequence-canvas="true"]{position: absolute;inset: 0px;display: block;width: 100%;height: 100%;margin: 0px;pointer-events: none;z-index: 3;backface-visibility: visible;will-change: auto}

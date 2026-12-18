@@ -11,7 +11,7 @@ export const Section06SafetyPolicy: React.FC = () => {
                 <span className={"eyebrow-s"}>S.04</span>
               </div>
               <div className={"is-eyebrow is-black"}>
-                <h2 className={"eyebrow-s"}>Safety Policy</h2>
+                <h2 className={"eyebrow-s"}>Data Quality</h2>
               </div>
             </div>
             <p tr={"1"} className={"body-xl is-black"}>
@@ -35,14 +35,14 @@ export const Section06SafetyPolicy: React.FC = () => {
                     <p className={"body-m"} style={{"translate":"none","rotate":"none","scale":"none","inset":"0px auto auto 0px","margin":"0px","maxWidth":"332px","width":"332px","maxHeight":"66px","height":"66px","padding":"0px","transform":"translate(0px, 0px)"}} data-lenis-sticky={"true"}>To this end, we are committed to providing our collaborators with a safe and healthy workplace.</p>
                   </div>
                 </div>
-                <a pt-inner={""} aria-label={"Read more about our safety policy"} href={"https://www.cominvi.com.mx/safety"} className={"button w-inline-block"} data-wf--button--variant={"base"}>
+                <a pt-inner={""} aria-label={"Read more about data quality"} href={"/data-quality"} className={"button w-inline-block"} data-wf--button--variant={"base"}>
                   <div className={"button_inner"}>
                     <div className={"w-layout-hflex button-inner_content"} style={{"translate":"none","rotate":"none","scale":"none","transform":"translate(0em, 0px)"}}>
                       <svg xmlns={"http://www.w3.org/2000/svg"} width={"100%"} viewBox={"0 0 32 32"} fill={"none"} className={"is-arrow-square is-left"}><rect width={"32"} height={"32"} rx={"4"} fill={"currentColor"} className={"arrow-white-1_bg"}></rect><path d={"M14 10.9388C14 10.5487 14.4767 10.3533 14.7556 10.6292L19.8704 15.6903C20.0432 15.8614 20.0432 16.1386 19.8704 16.3097L14.7556 21.3708C14.4767 21.6467 14 21.4513 14 21.0612V10.9388Z"} fill={"currentColor"} className={"arrow-white-1_arrow"}></path></svg>
                       <div className={"label-wrap"}>
                         <span className={"button_label-small"}>Read More</span>
                       </div>
-                      <span className={"sr-only"}>Read more about our safety policy</span>
+                      <span className={"sr-only"}>Read more about data quality</span>
                       <svg xmlns={"http://www.w3.org/2000/svg"} width={"100%"} viewBox={"0 0 32 32"} fill={"none"} className={"button-arrow"}><rect width={"32"} height={"32"} rx={"4"} fill={"currentColor"} className={"arrow-bg"}></rect><path d={"M14 10.9388C14 10.5487 14.4767 10.3533 14.7556 10.6292L19.8704 15.6903C20.0432 15.8614 20.0432 16.1386 19.8704 16.3097L14.7556 21.3708C14.4767 21.6467 14 21.4513 14 21.0612V10.9388Z"} fill={"currentColor"} className={"arrow-arrow"}></path></svg>
                     </div>
                   </div>

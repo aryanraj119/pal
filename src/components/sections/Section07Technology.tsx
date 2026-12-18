@@ -10,7 +10,7 @@ export const Section07Technology: React.FC = () => {
                 <span className={"eyebrow-s"}>S.05</span>
               </div>
               <div className={"is-eyebrow is-black"}>
-                <h2 className={"eyebrow-s"}>Technology</h2>
+                <h2 className={"eyebrow-s"}>Models</h2>
               </div>
             </div>
             <p tr={"1"} className={"body-xl is-black"}>

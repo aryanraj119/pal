@@ -3,11 +3,14 @@ import mineralFrames from "../data/mineralFrames.json";
 
 const MINERALS_COUNT = 5;
 
-export function useCominviInteractions() {
+export function useCominviInteractions(routeKey: string = "/") {
   useEffect(() => {
     const html = document.documentElement;
     const pageWrap = document.querySelector<HTMLElement>(".page-wrap");
     if (!pageWrap) return;
+
+    pageWrap.scrollTo({ top: 0 });
+    html.setAttribute("data-menu-open", "false");
 
     // 1. Navbar Menu Open / Close & Label swap ("Menu" -> "Close")
     const menuBtn = document.querySelector<HTMLButtonElement>("button.is-menu");
@@ -375,5 +378,5 @@ export function useCominviInteractions() {
       window.removeEventListener("resize", onScroll);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [routeKey]);
 }

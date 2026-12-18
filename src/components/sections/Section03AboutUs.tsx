@@ -11,7 +11,7 @@ export const Section03AboutUs: React.FC = () => {
                 <span className={"eyebrow-s"}>S.01</span>
               </div>
               <div className={"is-eyebrow is-black"}>
-                <h2 className={"eyebrow-s"}>About us</h2>
+                <h2 className={"eyebrow-s"}>About</h2>
               </div>
             </div>
             <p tr={"1"} className={"body-xl is-black"}>
@@ -85,14 +85,14 @@ export const Section03AboutUs: React.FC = () => {
               </div>
               <div className={"text-cta"}>
                 <p className={"body-s"}>With over 20 years of experience, we specialize in tunnel development for national and international mining companies, primarily focused on the extraction of gold and silver.<br />We combine a strong safety culture, advanced technology, and a deep commitment to quality to deliver consistent, high-performance results.</p>
-                <a pt-inner={""} aria-label={"See more about us"} href={"https://www.cominvi.com.mx/about-us"} className={"button w-inline-block"} data-wf--button--variant={"base"}>
+                <a pt-inner={""} aria-label={"See more about"} href={"/about"} className={"button w-inline-block"} data-wf--button--variant={"base"}>
                   <div className={"button_inner"}>
                     <div className={"w-layout-hflex button-inner_content"} style={{"translate":"none","rotate":"none","scale":"none","transform":"translate(0em, 0px)"}}>
                       <svg xmlns={"http://www.w3.org/2000/svg"} width={"100%"} viewBox={"0 0 32 32"} fill={"none"} className={"is-arrow-square is-left"}><rect width={"32"} height={"32"} rx={"4"} fill={"currentColor"} className={"arrow-white-1_bg"}></rect><path d={"M14 10.9388C14 10.5487 14.4767 10.3533 14.7556 10.6292L19.8704 15.6903C20.0432 15.8614 20.0432 16.1386 19.8704 16.3097L14.7556 21.3708C14.4767 21.6467 14 21.4513 14 21.0612V10.9388Z"} fill={"currentColor"} className={"arrow-white-1_arrow"}></path></svg>
                       <div className={"label-wrap"}>
-                        <span className={"button_label-small"}>About us</span>
+                        <span className={"button_label-small"}>About</span>
                       </div>
-                      <span className={"sr-only"}>See more about us</span>
+                      <span className={"sr-only"}>See more about</span>
                       <svg xmlns={"http://www.w3.org/2000/svg"} width={"100%"} viewBox={"0 0 32 32"} fill={"none"} className={"button-arrow"}><rect width={"32"} height={"32"} rx={"4"} fill={"currentColor"} className={"arrow-bg"}></rect><path d={"M14 10.9388C14 10.5487 14.4767 10.3533 14.7556 10.6292L19.8704 15.6903C20.0432 15.8614 20.0432 16.1386 19.8704 16.3097L14.7556 21.3708C14.4767 21.6467 14 21.4513 14 21.0612V10.9388Z"} fill={"currentColor"} className={"arrow-arrow"}></path></svg>
                     </div>
                   </div>
