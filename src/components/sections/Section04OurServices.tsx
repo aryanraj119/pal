@@ -11,7 +11,7 @@ export const Section04OurServices: React.FC = () => {
                 <span className={"eyebrow-s"}>S.02</span>
               </div>
               <div className={"is-eyebrow is-black"}>
-                <h2 className={"eyebrow-s"}>Solution</h2>
+                <h2 className={"eyebrow-s"}>Map</h2>
               </div>
             </div>
             <p tr={"1"} className={"body-xl is-black"}>
@@ -84,14 +84,14 @@ export const Section04OurServices: React.FC = () => {
                   </div>
                 </div></button>
               <div className={"services-viewer"}>
-                <a pt-inner={""} aria-label={"learn more about our solution"} href={"/solution"} className={"button w-inline-block"} style={{"transition":"opacity 0.8s cubic-bezier(0.5, 0, 0, 1)","opacity":"1","display":"block"}} data-wf--button--variant={"base"}>
+                <a pt-inner={""} aria-label={"learn more about the map"} href={"/map"} className={"button w-inline-block"} style={{"transition":"opacity 0.8s cubic-bezier(0.5, 0, 0, 1)","opacity":"1","display":"block"}} data-wf--button--variant={"base"}>
                   <div className={"button_inner"}>
                     <div className={"w-layout-hflex button-inner_content"} style={{"translate":"none","rotate":"none","scale":"none","transform":"translate(0em, 0px)"}}>
                       <svg xmlns={"http://www.w3.org/2000/svg"} width={"100%"} viewBox={"0 0 32 32"} fill={"none"} className={"is-arrow-square is-left"}><rect width={"32"} height={"32"} rx={"4"} fill={"currentColor"} className={"arrow-white-1_bg"}></rect><path d={"M14 10.9388C14 10.5487 14.4767 10.3533 14.7556 10.6292L19.8704 15.6903C20.0432 15.8614 20.0432 16.1386 19.8704 16.3097L14.7556 21.3708C14.4767 21.6467 14 21.4513 14 21.0612V10.9388Z"} fill={"currentColor"} className={"arrow-white-1_arrow"}></path></svg>
                       <div className={"label-wrap"}>
                         <span className={"button_label-small"}>See More</span>
                       </div>
-                      <span className={"sr-only"}>learn more about our solution</span>
+                      <span className={"sr-only"}>learn more about the map</span>
                       <svg xmlns={"http://www.w3.org/2000/svg"} width={"100%"} viewBox={"0 0 32 32"} fill={"none"} className={"button-arrow"}><rect width={"32"} height={"32"} rx={"4"} fill={"currentColor"} className={"arrow-bg"}></rect><path d={"M14 10.9388C14 10.5487 14.4767 10.3533 14.7556 10.6292L19.8704 15.6903C20.0432 15.8614 20.0432 16.1386 19.8704 16.3097L14.7556 21.3708C14.4767 21.6467 14 21.4513 14 21.0612V10.9388Z"} fill={"currentColor"} className={"arrow-arrow"}></path></svg>
                     </div>
                   </div>

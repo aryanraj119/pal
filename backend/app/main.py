@@ -15,6 +15,7 @@ from app.services.datasets import (
     validate_temporal_alignment,
 )
 from app.services.environment import get_environment_status
+from app.services.map_registry import get_layer_geojson, get_map_overview, search_map_sites
 from app.services.inference import (
     IncompatibleDatasetError,
     get_models_catalog,
@@ -210,3 +211,21 @@ def get_artifact(run_id: str, filename: str):
     }
     media = media_types.get(target.suffix.lower(), "application/octet-stream")
     return FileResponse(target, media_type=media, filename=safe_file)
+
+
+@app.get("/api/map/overview")
+def map_overview():
+    return get_map_overview()
+
+
+@app.get("/api/map/layers/{layer_id}")
+def map_layer(layer_id: str):
+    gj = get_layer_geojson(layer_id)
+    if gj is None:
+        raise HTTPException(status_code=404, detail="Map layer not found or unavailable.")
+    return gj
+
+
+@app.get("/api/map/sites")
+def map_sites(q: str = "", limit: int = 30):
+    return {"sites": search_map_sites(query=q, limit=min(max(limit, 1), 100))}

@@ -26,7 +26,7 @@ export const Section15Part: React.FC = () => {
                   <span className={"eyebrow-s"}>Explore</span>
                 </div>
                 <ul role={"list"} className={"footer-links w-list-unstyled"}>
-                  <li><a pt-inner={""} href={"/solution"} className={"footer-link"}>Solution</a></li>
+                  <li><a pt-inner={""} href={"/map"} className={"footer-link"}>Map</a></li>
                   <li><a pt-inner={""} href={"/models"} className={"footer-link"}>Models</a></li>
                   <li><a pt-inner={""} href={"/data-quality"} className={"footer-link"}>Data Quality</a></li>
                   <li><a pt-inner={""} href={"/about"} className={"footer-link"}>About</a></li>

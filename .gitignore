@@ -14,3 +14,4 @@ backend/.pytest_cache/
 backend/outputs/
 backend/data/uploads/
 backend/data/datasets_registry.json
+external_repositories/

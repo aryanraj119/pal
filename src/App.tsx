@@ -18,11 +18,12 @@ import { Section15Part } from "./components/sections/Section15Part";
 import { Section16Part } from "./components/sections/Section16Part";
 import { RoutePage, ROUTES } from "./components/RoutePage";
 import { ModelsControlCenter } from "./components/models/ModelsControlCenter";
+import { CesiumMiningMap } from "./components/map/CesiumMiningMap";
 
 const BASE_SCROLL_TICKS = Array.from({ length: 361 });
 
 function normalizePath(pathname: string): string {
-  const cleaned = pathname.replace(/\/+$/, "") || "/";
+  const cleaned = pathname.replace(/\/+$/, "").toLowerCase() || "/";
   return cleaned;
 }
 
@@ -77,6 +78,8 @@ export default function App() {
         <main className="content-wrap">
           {pathname === "/models" ? (
             <ModelsControlCenter />
+          ) : pathname === "/map" ? (
+            <CesiumMiningMap />
           ) : activeRoute ? (
             <RoutePage route={activeRoute} />
           ) : (

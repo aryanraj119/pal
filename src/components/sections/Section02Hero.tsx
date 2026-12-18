@@ -32,13 +32,13 @@ export const Section02Hero: React.FC = () => {
           <div className={"hero-bottom"}>
             <div id={"w-node-_42ea3a62-822e-6ecd-fc2c-be4898e5c13b-3e31b7cd"} className={"w-layout-hflex hero-bottom_cards"}>
               <div id={"w-node-_42ea3a62-822e-6ecd-fc2c-be4898e5c13c-3e31b7cd"} className={"w-layout-hflex hero-bottom_cards-wrapper"}>
-                <a pt-inner={""} href={"/solution"} className={"card w-inline-block"} style={{"translate":"none","rotate":"none","scale":"none","opacity":"1","visibility":"inherit","transform":"translate(0px, 0px)"}}>
-                  <img src={"https://cdn.prod.website-files.com/6899a2f3f7995d5e3e31b7c6/68bea9279852844c803cd970_our-services-sm.avif"} alt={"Solution"} className={"card_bg"} />
+                <a pt-inner={""} href={"/map"} className={"card w-inline-block"} style={{"translate":"none","rotate":"none","scale":"none","opacity":"1","visibility":"inherit","transform":"translate(0px, 0px)"}}>
+                  <img src={"https://cdn.prod.website-files.com/6899a2f3f7995d5e3e31b7c6/68bea9279852844c803cd970_our-services-sm.avif"} alt={"Map"} className={"card_bg"} />
                   <div className={"button-sm"} style={{"backgroundColor":"rgb(255, 255, 255)"}}>
                     <div className={"button-sm_inner"} style={{"translate":"none","rotate":"none","scale":"none","transform":"translate(-0.75em, 0px)"}}>
                       <div className={"w-layout-hflex button-sm_inner-left"}>
                         <svg xmlns={"http://www.w3.org/2000/svg"} width={"100%"} viewBox={"0 0 6 11"} fill={"none"} className={"is-arrow is-right"}><path d={"M0.343262 1.60947C0.343262 1.01554 1.06136 0.718095 1.48133 1.13807L5.52871 5.18545C5.78906 5.4458 5.78906 5.86791 5.52871 6.12826L1.48133 10.1756C1.06136 10.5956 0.343262 10.2982 0.343262 9.70423V1.60947Z"} fill={"#151515"}></path></svg>
-                        <span className={"button-sm_label"}>Solution</span>
+                        <span className={"button-sm_label"}>Map</span>
                       </div>
                       <svg xmlns={"http://www.w3.org/2000/svg"} width={"100%"} viewBox={"0 0 6 11"} fill={"none"} className={"is-arrow"}><path d={"M0.343262 1.60947C0.343262 1.01554 1.06136 0.718095 1.48133 1.13807L5.52871 5.18545C5.78906 5.4458 5.78906 5.86791 5.52871 6.12826L1.48133 10.1756C1.06136 10.5956 0.343262 10.2982 0.343262 9.70423V1.60947Z"} fill={"#151515"}></path></svg>
                     </div>

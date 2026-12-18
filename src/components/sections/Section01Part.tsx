@@ -58,9 +58,9 @@ export const Section01Part: React.FC<Section01PartProps> = ({
     </nav><div id={"nav-inner"} className={"nav-inner"}>
       <ul role={"list"} className={"links"}>
         <li className={"link-item"}>
-          <a href={"/solution"} aria-current={currentPath === "/solution" ? "page" : undefined} className={`navlink w-inline-block${currentPath === "/solution" ? " w--current" : ""}`} style={{"translate":"none","rotate":"none","scale":"none","transform":"translate(-36.8px, 0px)"}}>
+          <a href={"/map"} aria-current={currentPath === "/map" ? "page" : undefined} className={`navlink w-inline-block${currentPath === "/map" ? " w--current" : ""}`} style={{"translate":"none","rotate":"none","scale":"none","transform":"translate(-36.8px, 0px)"}}>
             <svg xmlns={"http://www.w3.org/2000/svg"} width={"100%"} viewBox={"0 0 32 32"} fill={"none"} className={"navlink_icon"}><rect width={"32"} height={"32"} rx={"4"} fill={"currentColor"} className={"icon-bg"}></rect><path d={"M14 10.9388C14 10.5487 14.4767 10.3533 14.7556 10.6292L19.8704 15.6903C20.0432 15.8614 20.0432 16.1386 19.8704 16.3097L14.7556 21.3708C14.4767 21.6467 14 21.4513 14 21.0612V10.9388Z"} fill={"currentColor"} className={"icon--inner"}></path></svg>
-            <span className={"navlink_label"}>Solution</span>
+            <span className={"navlink_label"}>Map</span>
           </a>
         </li>
         <li className={"link-item"}>

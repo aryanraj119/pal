@@ -123,8 +123,12 @@ def test_torch_unet_and_segformer_execution_with_valid_checkpoint(tmp_path: Path
         assert res_u["status"] == "Completed", res_u
         assert res_u["geospatial"]["georeferenced"] is True
     finally:
+        import shutil
         Path(saved_u["path"]).unlink(missing_ok=True)
         Path(saved_u["path"] + ".meta.json").unlink(missing_ok=True)
+        if "res_u" in locals() and res_u.get("run_id"):
+            shutil.rmtree(Path("pal/backend/outputs") / res_u["run_id"], ignore_errors=True)
+            shutil.rmtree(Path("outputs") / res_u["run_id"], ignore_errors=True)
 
     seg_std = SegFormer(in_channels=3, num_classes=1)
     seg_file = tmp_path / "test_segformer.pth"
@@ -142,5 +146,39 @@ def test_torch_unet_and_segformer_execution_with_valid_checkpoint(tmp_path: Path
         assert res_s["status"] == "Completed", res_s
         assert res_s["geospatial"]["output_crs"] == "EPSG:4326"
     finally:
+        import shutil
         Path(saved_s["path"]).unlink(missing_ok=True)
         Path(saved_s["path"] + ".meta.json").unlink(missing_ok=True)
+        if "res_s" in locals() and res_s.get("run_id"):
+            shutil.rmtree(Path("pal/backend/outputs") / res_s["run_id"], ignore_errors=True)
+            shutil.rmtree(Path("outputs") / res_s["run_id"], ignore_errors=True)
+
+
+def test_map_overview_layers_and_sites():
+    ov = client.get("/api/map/overview")
+    assert ov.status_code == 200
+    data = ov.json()
+    assert len(data["layers"]) == 10
+    by_id = {l["id"]: l for l in data["layers"]}
+    assert by_id["mineseg_boundaries"]["available"] is True
+    assert by_id["mineseg_boundaries"]["feature_count"] == 1515
+    assert by_id["mineseg_annotations"]["available"] is True
+    assert by_id["torchgeo_footprints"]["available"] is True
+    assert by_id["historical_mining_regions"]["available"] is True
+    # Honest unavailability for missing checkpoints / unprojected LEVIR-CD
+    assert by_id["minesegsat_annotations"]["available"] is False
+    assert by_id["siamese_change_masks"]["available"] is False
+
+    # Verify GeoJSON layer endpoints
+    b_gj = client.get("/api/map/layers/mineseg_boundaries").json()
+    assert b_gj["type"] == "FeatureCollection"
+    assert len(b_gj["features"]) == 1515
+    assert "area_ha" in b_gj["features"][0]["properties"]
+
+    tg_gj = client.get("/api/map/layers/torchgeo_footprints").json()
+    assert len(tg_gj["features"]) == 4
+
+    # Verify mining site search
+    sites = client.get("/api/map/sites?q=Invierno").json()["sites"]
+    assert len(sites) >= 1
+    assert "Invierno" in sites[0]["site_name"]

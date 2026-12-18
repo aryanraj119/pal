@@ -1,0 +1,286 @@
+/* Scoped styles for TERRASCAN AI CesiumJS 3D Geospatial Map (/Map) */
+
+.terrascan-map-page {
+  background-color: var(--light-green);
+  color: var(--primary);
+}
+
+.terrascan-map-page .tm-hero {
+  background-color: var(--primary);
+  color: var(--white);
+  padding: 8.5em var(--_spacings---site-margin) 2.5em;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25em;
+}
+
+.terrascan-map-page .tm-hero-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5em;
+}
+
+.terrascan-map-page .tm-workspace {
+  padding: 2em var(--_spacings---site-margin) 3em;
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+}
+
+.terrascan-map-page .tm-globe-grid {
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr) 340px;
+  gap: 1.25em;
+  align-items: stretch;
+}
+
+.terrascan-map-page .tm-panel {
+  background-color: var(--white);
+  border-radius: 0.5em;
+  padding: 1.25em;
+  border: 1px solid rgba(21, 21, 21, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+.terrascan-map-page .tm-globe-wrap {
+  position: relative;
+  min-height: 680px;
+  border-radius: 0.5em;
+  overflow: hidden;
+  background-color: var(--primary);
+  border: 1px solid rgba(21, 21, 21, 0.2);
+}
+
+.terrascan-map-page .tm-cesium-container {
+  width: 100%;
+  height: 100%;
+  min-height: 680px;
+}
+
+.terrascan-map-page .tm-quick-nav {
+  position: absolute;
+  left: 0.85em;
+  bottom: 0.85em;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+}
+
+.terrascan-map-page .tm-pill-btn {
+  padding: 0.5em 0.8em;
+  border-radius: 0.3em;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background-color: rgba(21, 21, 21, 0.86);
+  color: var(--white);
+  font-family: "PP Supply Mono", Arial, sans-serif;
+  font-size: 0.68em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.terrascan-map-page .tm-pill-btn:hover {
+  background-color: var(--accent);
+  color: var(--primary);
+  border-color: var(--accent);
+}
+
+.terrascan-map-page .tm-label {
+  font-family: "PP Supply Mono", Arial, sans-serif;
+  font-size: 0.7em;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.68;
+}
+
+.terrascan-map-page .tm-input,
+.terrascan-map-page .tm-select {
+  width: 100%;
+  padding: 0.6em 0.75em;
+  border-radius: 0.35em;
+  border: 1px solid rgba(21, 21, 21, 0.22);
+  background-color: var(--white);
+  color: var(--primary);
+  font-family: "Helvetica Now Display", Arial, sans-serif;
+  font-size: 0.88em;
+}
+
+.terrascan-map-page .tm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0.68em 1em;
+  border-radius: 0.35em;
+  background-color: var(--primary);
+  color: var(--white);
+  font-family: "PP Supply Mono", Arial, sans-serif;
+  font-size: 0.72em;
+  text-transform: uppercase;
+  border: 1px solid var(--primary);
+  cursor: pointer;
+}
+
+.terrascan-map-page .tm-btn:hover:not(:disabled) {
+  background-color: var(--accent);
+  color: var(--primary);
+  border-color: var(--accent);
+}
+
+.terrascan-map-page .tm-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.terrascan-map-page .tm-layer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  max-height: 390px;
+  overflow-y: auto;
+  padding-right: 0.25em;
+}
+
+.terrascan-map-page .tm-layer-item {
+  border: 1px solid rgba(21, 21, 21, 0.12);
+  border-radius: 0.35em;
+  padding: 0.6em 0.7em;
+  background-color: var(--light-green);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+}
+
+.terrascan-map-page .tm-layer-item.is-unavailable {
+  opacity: 0.6;
+  background-color: #f3f4f6;
+}
+
+.terrascan-map-page .tm-site-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  max-height: 185px;
+  overflow-y: auto;
+}
+
+.terrascan-map-page .tm-site-btn {
+  text-align: left;
+  padding: 0.5em 0.65em;
+  border-radius: 0.3em;
+  background-color: var(--light-green);
+  border: 1px solid rgba(21, 21, 21, 0.1);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+}
+
+.terrascan-map-page .tm-site-btn:hover {
+  border-color: var(--accent);
+}
+
+.terrascan-map-page .tm-inspector-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55em;
+  max-height: 540px;
+  overflow-y: auto;
+}
+
+.terrascan-map-page .tm-kv {
+  border-top: 1px solid rgba(21, 21, 21, 0.1);
+  padding-top: 0.45em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18em;
+}
+
+.terrascan-map-page .tm-analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1em;
+}
+
+.terrascan-map-page .tm-metric-card {
+  background-color: var(--white);
+  border-radius: 0.45em;
+  padding: 1.15em;
+  border: 1px solid rgba(21, 21, 21, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+}
+
+.terrascan-map-page .tm-badge {
+  font-family: "PP Supply Mono", Arial, sans-serif;
+  font-size: 0.65em;
+  text-transform: uppercase;
+  padding: 0.25em 0.55em;
+  border-radius: 0.25em;
+  border: 1px solid var(--primary);
+  width: fit-content;
+}
+
+.terrascan-map-page .tm-badge.is-annotation {
+  border-color: #15803d;
+  color: #14532d;
+  background-color: #dcfce7;
+}
+
+.terrascan-map-page .tm-badge.is-prediction {
+  border-color: var(--accent);
+  color: var(--primary);
+  background-color: #ffedd5;
+}
+
+.terrascan-map-page .tm-badge.is-change {
+  border-color: #b91c1c;
+  color: #991b1b;
+  background-color: #fee2e2;
+}
+
+.terrascan-map-page .tm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85em;
+}
+
+.terrascan-map-page .tm-table th,
+.terrascan-map-page .tm-table td {
+  text-align: left;
+  padding: 0.65em 0.55em;
+  border-bottom: 1px solid rgba(21, 21, 21, 0.12);
+}
+
+.terrascan-map-page .tm-table th {
+  font-family: "PP Supply Mono", Arial, sans-serif;
+  font-size: 0.72em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+@media screen and (max-width: 1200px) {
+  .terrascan-map-page .tm-globe-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .terrascan-map-page .tm-globe-wrap,
+  .terrascan-map-page .tm-cesium-container {
+    min-height: 520px;
+  }
+
+  .terrascan-map-page .tm-analytics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .terrascan-map-page .tm-analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}

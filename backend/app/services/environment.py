@@ -38,7 +38,7 @@ def get_environment_status() -> dict:
             "pyproj": _pkg_version("pyproj"),
             "fastapi": _pkg_version("fastapi"),
         },
-        "cesium_present": False,
-        "cesium_note": "No CesiumJS globe is installed in this repository; GeoJSON polygons are generated in EPSG:4326 and rendered in the built-in spatial viewer.",
+        "cesium_present": True,
+        "cesium_note": "CesiumJS 3D globe is integrated at /Map; GeoJSON polygons are exported in EPSG:4326 and loaded via Cesium GeoJsonDataSource.",
         "repositories": REPOSITORY_AUDIT,
     }

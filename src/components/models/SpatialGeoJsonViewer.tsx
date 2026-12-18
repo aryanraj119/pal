@@ -206,6 +206,9 @@ export const SpatialGeoJsonViewer: React.FC<{
           <span className="mcc-badge is-accent">
             {run.geospatial?.polygon_count ?? 0} Polygons
           </span>
+          <a href="/Map" className="mcc-btn" style={{ padding: "0.4em 0.8em" }}>
+            Open in Cesium 3D (/Map)
+          </a>
         </div>
       </div>
 

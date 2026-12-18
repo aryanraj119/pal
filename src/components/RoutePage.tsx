@@ -16,12 +16,12 @@ export interface RouteMeta {
 }
 
 export const ROUTES: Record<string, RouteMeta> = {
-  "/solution": {
-    path: "/solution",
-    label: "Solution",
-    namespace: "Solution",
+  "/map": {
+    path: "/map",
+    label: "Map",
+    namespace: "Map",
     eyebrow: "PS07 Pipeline",
-    title: "Five-Stage Earth Observation Solution",
+    title: "Five-Stage Earth Observation Map & Pipeline",
     lead: "End-to-end Sentinel-2 processing pipeline built for PS07 — from raw satellite ingestion to interactive spatial insights.",
     items: [
       {

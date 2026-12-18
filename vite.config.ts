@@ -27,7 +27,49 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'serve-and-copy-cesium-assets',
+        configureServer(server) {
+          const cesiumRoot = path.resolve(__dirname, 'node_modules/cesium/Build/Cesium');
+          const mimeTypes: Record<string, string> = {
+            '.js': 'application/javascript',
+            '.mjs': 'application/javascript',
+            '.css': 'text/css',
+            '.json': 'application/json',
+            '.wasm': 'application/wasm',
+            '.png': 'image/png',
+            '.svg': 'image/svg+xml',
+            '.jpg': 'image/jpeg',
+            '.woff2': 'font/woff2',
+            '.glsl': 'text/plain',
+          };
+          server.middlewares.use('/cesium', (req, res, next) => {
+            const rel = (req.url || '/').split('?')[0].replace(/^\/+/, '');
+            const target = path.resolve(cesiumRoot, rel);
+            if (!target.startsWith(cesiumRoot) || !fs.existsSync(target) || fs.statSync(target).isDirectory()) {
+              return next();
+            }
+            const ext = path.extname(target).toLowerCase();
+            res.setHeader('Content-Type', mimeTypes[ext] || 'application/octet-stream');
+            fs.createReadStream(target).pipe(res);
+          });
+        },
+        closeBundle(error?: Error): void {
+          if (error) return;
+          const cesiumRoot = path.resolve(__dirname, 'node_modules/cesium/Build/Cesium');
+          const distCesium = path.resolve(__dirname, 'dist/cesium');
+          for (const sub of ['Workers', 'Assets', 'Widgets', 'ThirdParty']) {
+            const src = path.join(cesiumRoot, sub);
+            if (fs.existsSync(src)) {
+              fs.cpSync(src, path.join(distCesium, sub), {recursive: true, force: true});
+            }
+          }
+        },
+      },
     ],
+    define: {
+      CESIUM_BASE_URL: JSON.stringify('/cesium/'),
+    },
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
     optimizeDeps: {
