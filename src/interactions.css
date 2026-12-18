@@ -1,0 +1,187 @@
+/* Minimal behavioral & responsive runtime rules that were JS-driven in the live site */
+
+#root {
+  display: contents;
+}
+
+/* Allow smooth native scrolling inside .page-wrap while keeping sticky sections working and .nav-inner behind it */
+.page-wrap {
+  z-index: 1;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  transition:
+    transform 0.7s cubic-bezier(0.5, 0, 0, 1),
+    border-radius 0.7s cubic-bezier(0.5, 0, 0, 1);
+  transform-origin: 50% 0%;
+}
+
+.page-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+/* Nav menu open state */
+html[data-menu-open="true"] .page-wrap {
+  transform: translateY(72vh) scale(0.94);
+  border-radius: 1em;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+html[data-menu-open="true"] .nav-inner {
+  z-index: 997;
+  pointer-events: auto;
+}
+
+html[data-menu-open="false"] .nav-inner {
+  pointer-events: none;
+}
+
+.nav-inner .navlink {
+  transition:
+    transform 0.45s cubic-bezier(0.5, 0, 0, 1),
+    opacity 0.25s ease;
+}
+
+.nav-inner .navlink:hover,
+.nav-inner .navlink:focus-visible {
+  transform: translate(0px, 0px) !important;
+}
+
+.menu-icon_bar {
+  transition:
+    transform 0.45s cubic-bezier(0.5, 0, 0, 1),
+    top 0.45s cubic-bezier(0.5, 0, 0, 1),
+    bottom 0.45s cubic-bezier(0.5, 0, 0, 1);
+}
+
+html[data-menu-open="true"] .menu-icon_bar.is-1 {
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+html[data-menu-open="true"] .menu-icon_bar.is-2 {
+  bottom: auto;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.is-menu_label-inner {
+  transition: transform 0.45s cubic-bezier(0.5, 0, 0, 1);
+}
+
+html[data-menu-open="true"] .is-menu_label-inner {
+  transform: translateY(-50%);
+}
+
+/* Hero small card arrow hover slide */
+.hero-bottom .button-sm_inner {
+  transition: transform 0.5s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.hero-bottom .card:hover .button-sm_inner,
+.hero-bottom .card:focus-visible .button-sm_inner {
+  transform: translate(0.2em, 0px) !important;
+}
+
+/* Standard CTA button arrow slide on hover */
+.button .button-inner_content {
+  transition: transform 0.55s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.button:hover .button-inner_content,
+.button:focus-visible .button-inner_content {
+  transform: translate(2em, 0px) !important;
+}
+
+/* Service & Team cards hover / active state on desktop */
+.services-viewer .service-image {
+  transition: opacity 0.6s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.services-viewer .service-image.is-visible {
+  display: block !important;
+  opacity: 1 !important;
+  z-index: 1 !important;
+}
+
+@media (min-width: 992px) {
+  .section_services .service-card.is-card-active {
+    background-color: var(--gray) !important;
+  }
+
+  .section_services .service-card.is-card-active .body-l {
+    transform: translateY(var(--desc-shift, -5.2em)) !important;
+  }
+
+  .section_services .service-card.is-card-active .desc {
+    height: var(--desc-height, 4.5em) !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .section_services .service-card.is-card-active .desc .line-inner {
+    transform: translateY(0px) !important;
+  }
+
+  .section_teams .team-card {
+    transition: background-color 0.6s cubic-bezier(0.5, 0, 0, 1);
+  }
+
+  .section_teams .team-card.is-card-active {
+    background-color: var(--gray);
+  }
+}
+
+/* Mobile machine cards accordion toggle */
+@media screen and (max-width: 991px) {
+  .machine-bottom-wrap {
+    transition: height 0.45s cubic-bezier(0.5, 0, 0, 1);
+  }
+
+  .machine-card.is-open .machine-bottom-wrap {
+    height: auto !important;
+  }
+
+  .machine-card .machine_button,
+  .machine-card .machines_button.is-close {
+    transition: transform 0.35s cubic-bezier(0.5, 0, 0, 1);
+  }
+
+  .machine-card.is-open .machine_button,
+  .machine-card.is-open .machines_button.is-close {
+    transform: translateY(-100%) !important;
+  }
+
+  .machine-card.is-open .machines_button.is-close .is-plus {
+    transform: rotate(45deg) !important;
+  }
+}
+
+/* Testimonials toggle indicator transition */
+.testimonials .toggle-indicator {
+  transition: transform 0.55s cubic-bezier(0.5, 0, 0, 1);
+}
+
+/* Partners sticky cylinder */
+.section_partners .cylindar__wrapper {
+  position: sticky;
+  top: 0px;
+}
+
+@media screen and (max-width: 767px) {
+  .image-wrapper {
+    height: auto !important;
+    aspect-ratio: 2 / 2.5;
+  }
+
+  .sticky-wrap .pin-spacer,
+  .sticky-wrap .body-m[data-lenis-sticky="true"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+}
