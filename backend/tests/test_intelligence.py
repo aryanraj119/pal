@@ -92,17 +92,23 @@ def test_temporal_change_aligned_and_incompatible():
     )
     assert bad["status"] == "Incompatible dataset"
 
-    good = start_intelligence_run(
-        "temporal_change",
-        "mineseg_s2_patch",
-        t1_id="mineseg_s2_patch",
-        t2_id="mineseg_s2_patch",
-        temporal_sub_model="rf_verification",
-        sync=True,
-    )
-    assert good["status"] == "Completed", good
-    assert good["temporal"]["percentage_change"] == 0.0
-    assert good["temporal"]["net_change_ha"] == 0.0
+    try:
+        good = start_intelligence_run(
+            "temporal_change",
+            "mineseg_s2_patch",
+            t1_id="mineseg_s2_patch",
+            t2_id="mineseg_s2_patch",
+            temporal_sub_model="rf_verification",
+            sync=True,
+        )
+        assert good["status"] == "Completed", good
+        assert good["temporal"]["percentage_change"] == 0.0
+        assert good["temporal"]["net_change_ha"] == 0.0
+    finally:
+        import shutil
+        if "good" in locals() and good.get("run_id"):
+            shutil.rmtree(Path("pal/backend/outputs") / good["run_id"], ignore_errors=True)
+            shutil.rmtree(Path("outputs") / good["run_id"], ignore_errors=True)
 
 
 def test_torch_unet_and_segformer_execution_with_valid_checkpoint(tmp_path: Path):
@@ -158,13 +164,18 @@ def test_map_overview_layers_and_sites():
     ov = client.get("/api/map/overview")
     assert ov.status_code == 200
     data = ov.json()
-    assert len(data["layers"]) == 10
+    assert len(data["layers"]) == 13
     by_id = {l["id"]: l for l in data["layers"]}
     assert by_id["mineseg_boundaries"]["available"] is True
     assert by_id["mineseg_boundaries"]["feature_count"] == 1515
     assert by_id["mineseg_annotations"]["available"] is True
     assert by_id["torchgeo_footprints"]["available"] is True
     assert by_id["historical_mining_regions"]["available"] is True
+    assert by_id["india_maus_v2_boundaries"]["available"] is True
+    assert by_id["india_maus_v2_boundaries"]["feature_count"] == 1204
+    assert by_id["india_maus_v1_boundaries"]["available"] is True
+    assert by_id["india_sentinel2_footprints"]["available"] is True
+    assert by_id["validated_mining_expansion"]["available"] is True
     # Honest unavailability for missing checkpoints / unprojected LEVIR-CD
     assert by_id["minesegsat_annotations"]["available"] is False
     assert by_id["siamese_change_masks"]["available"] is False

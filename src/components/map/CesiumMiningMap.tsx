@@ -404,7 +404,7 @@ export const CesiumMiningMap: React.FC = () => {
           {/* LEFT SIDEBAR: LAYERS + SITE SEARCH + MODEL EXECUTION */}
           <div className="tm-panel">
             <div>
-              <span className="tm-label">Independent Map Layers (10)</span>
+              <span className="tm-label">Independent Map Layers ({layers.length})</span>
               <p className="body-s" style={{ fontSize: "0.78em", opacity: 0.7, marginTop: "0.25em", fontWeight: 500 }}>
                 Unavailable checkpoints or unprojected pixel datasets are disabled rather than fabricated.
               </p>
@@ -527,6 +527,8 @@ export const CesiumMiningMap: React.FC = () => {
             <div className="tm-quick-nav">
               <button type="button" className="tm-pill-btn" onClick={() => zoomCamera(1)}>Zoom +</button>
               <button type="button" className="tm-pill-btn" onClick={() => zoomCamera(-1)}>Zoom -</button>
+              <button type="button" className="tm-pill-btn" onClick={() => flyToCoords(79.46, 20.5, 2_200_000)}>India Mines</button>
+              <button type="button" className="tm-pill-btn" onClick={() => flyToCoords(79.465, 11.505, 24_000)}>Neyveli 2018→2024</button>
               <button type="button" className="tm-pill-btn" onClick={() => flyToCoords(-70.5, -24.5, 2_800_000)}>Chile LSM</button>
               <button type="button" className="tm-pill-btn" onClick={() => flyToCoords(-1.8, 6.1, 450_000)}>Ghana ASM</button>
               <button type="button" className="tm-pill-btn" onClick={() => flyToCoords(-71.16, -52.91, 18_000)}>MineSeg S2 Patch</button>
@@ -625,7 +627,7 @@ export const CesiumMiningMap: React.FC = () => {
               <div className="tm-metric-card">
                 <span className="tm-badge is-annotation">Annotation</span>
                 <span className="stat_number">{analytics.annotated_mining_sites_total.toLocaleString()}</span>
-                <span className="tm-label">Total Annotated Mining Sites (Chile + Ghana)</span>
+                <span className="tm-label">Total Annotated Mining Sites (Chile + Ghana + India V2)</span>
               </div>
               <div className="tm-metric-card">
                 <span className="tm-badge is-annotation">Annotation</span>

@@ -41,6 +41,31 @@ def _default_registry() -> dict:
             "mask_path": str(hr_msk) if hr_msk.exists() else None,
             "uploaded": False,
         }
+    ind_t1 = DATA_DIR / "india_neyveli_t1_2018.tif"
+    ind_t2 = DATA_DIR / "india_neyveli_t2_2024.tif"
+    ind_msk = DATA_DIR / "india_neyveli_v2_mask.tif"
+    if ind_t1.exists():
+        samples["india_neyveli_t1_2018"] = {
+            "id": "india_neyveli_t1_2018",
+            "name": "India Neyveli Mine — T1 (2018-09-08 Sentinel-2)",
+            "source": "Earth Search Sentinel-2 L2A + Maus V2 GT",
+            "sensor": "Sentinel-2 L2A RGB (UTM 44N)",
+            "acquisition_date": "2018-09-08",
+            "image_path": str(ind_t1),
+            "mask_path": str(ind_msk) if ind_msk.exists() else None,
+            "uploaded": False,
+        }
+    if ind_t2.exists():
+        samples["india_neyveli_t2_2024"] = {
+            "id": "india_neyveli_t2_2024",
+            "name": "India Neyveli Mine — T2 (2024-09-16 Sentinel-2)",
+            "source": "Earth Search Sentinel-2 L2A + Maus V2 GT",
+            "sensor": "Sentinel-2 L2A RGB (UTM 44N)",
+            "acquisition_date": "2024-09-16",
+            "image_path": str(ind_t2),
+            "mask_path": str(ind_msk) if ind_msk.exists() else None,
+            "uploaded": False,
+        }
     return samples
 
 

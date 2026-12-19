@@ -1,0 +1,30 @@
+{
+  "name": "RF Mining Verifier (India Neyveli Mine \u2014 T2 (2024-09-16 Sentinel-2))",
+  "model_id": "rf_verification",
+  "in_channels": 3,
+  "num_classes": 2,
+  "trained_on": "india_neyveli_t2_2024",
+  "feature_names": [
+    "Red",
+    "Green",
+    "Blue",
+    "Brightness",
+    "ExG (Excess Green)",
+    "VARI",
+    "NGRDI",
+    "Red/Green Ratio",
+    "Red/Blue Ratio",
+    "Local Mean 5x5",
+    "Local Std 5x5",
+    "Edge Magnitude"
+  ],
+  "metrics": {
+    "split": "60/40 spatial holdout",
+    "val_iou": 0.1461,
+    "val_f1": 0.2549,
+    "val_precision": 0.1804,
+    "val_recall": 0.4342,
+    "val_accuracy": 0.8025
+  },
+  "description": "RandomForestClassifier (60 trees) trained on India Neyveli Mine \u2014 T2 (2024-09-16 Sentinel-2)."
+}
